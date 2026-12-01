@@ -1,0 +1,6 @@
+# @package _global_
+defaults:
+  - /train_test_split@val_test_split: geosplit_v0/navval_geo_v0
+  - override /train_test_split: geosplit_v0/navtrain_geo_v0
+
+split_representation: explicit

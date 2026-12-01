@@ -1,0 +1,3 @@
+'defaults':
+- '/train_test_split/origsplit_explicit/scene_filter@scene_filter': 'navtest_explicit'
+'data_split': 'all_splits'

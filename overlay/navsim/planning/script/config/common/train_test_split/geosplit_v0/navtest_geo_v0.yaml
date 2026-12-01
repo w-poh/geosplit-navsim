@@ -1,0 +1,3 @@
+'defaults':
+- '/train_test_split/geosplit_v0/scene_filter@scene_filter': 'navtest_geo_v0'
+'data_split': 'all_splits'

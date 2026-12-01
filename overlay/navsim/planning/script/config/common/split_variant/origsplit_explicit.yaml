@@ -1,0 +1,6 @@
+# @package _global_
+defaults:
+  - /train_test_split@val_test_split: origsplit_explicit/navval_explicit
+  - override /train_test_split: origsplit_explicit/navtrain_explicit
+
+split_representation: explicit
