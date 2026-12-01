@@ -17,7 +17,7 @@ training, validation, and test sets. The maps show training (blue lines), valida
 above 89%, while test and validation sets share over 80% of their locations. The details highlight roundabouts (a), drop-off zones (b), and busy intersections (c).
 
 <p align="center">
-  <img src="figures/overlap_maps.jpg" width="810" />
+  <img src="static/images/method_images/overlap_maps.jpg" width="810" />
 </p>
 
 Such a geographic overlap enables the model to memorize locations, street 
@@ -27,7 +27,7 @@ on the example of the [Latent TransFuser](https://arxiv.org/abs/2205.15997). The
 even recognizes a street that is clearly occluded from the cameras, although it has no dedicated memory. 
 
 <p align="center">
-  <img src="figures/problematic.png" width="357" />
+  <img src="static/images/teaser_image/problematic.png" width="357" />
 </p>
 
 The geographic overlap leads to an overestimation of the real PDMS. Hence, we provide a 
@@ -35,10 +35,10 @@ novel **geographically disjoint split** of the NAVSIMv1 data that is distributed
 (green = test, red = validation, blue = train). From the top in clockwise direction: Boston, Singapore, Las Vegas, Pittsburgh.
 
 <p align="center">
-  <img src="figures/us-ma-boston.jpg" width="700" />
+  <img src="static/images/method_images/us-ma-boston.jpg" width="700" />
 </p>
 <p align="center">
-  <img src="figures/remaining_maps.jpg" width="700" />
+  <img src="static/images/method_images/remaining_maps.jpg" width="700" />
 </p>
 
 The following tables yield the distributions of samples for both original and geosplit. 
