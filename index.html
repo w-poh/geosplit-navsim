@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <!-- TODO: Replace with your paper title and author names -->
+  <meta name="title" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores - Willi Poh, Kevin Rösch, Christoph Stiller">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores.">
+  <!-- TODO: Add 5-10 relevant keywords for your research area -->
+  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
+  <!-- TODO: List all authors -->
+  <meta name="author" content="Willi Poh, Kevin Rösch, Christoph Stiller">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <!-- TODO: Replace with your institution or lab name -->
+  <meta property="og:site_name" content="Karlsruhe Institute of Technology">
+  <!-- TODO: Same as paper title above -->
+  <meta property="og:title" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores">
+  <!-- TODO: Same as description above -->
+  <meta property="og:description" content="In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores.">
+  <!-- TODO: Replace with your actual website URL -->
+  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
+  <!-- TODO: Create a 1200x630px preview image and update path -->
+  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores - Research Preview">
+  <meta property="article:published_time" content="2026-11-20T00:00:00.000Z">
+  <meta property="article:author" content="Willi Poh">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="KEYWORD1">
+  <meta property="article:tag" content="KEYWORD2">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: Replace with your lab/institution Twitter handle -->
+  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
+  <!-- TODO: Replace with first author's Twitter handle -->
+  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
+  <!-- TODO: Same as paper title above -->
+  <meta name="twitter:title" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores">
+  <!-- TODO: Same as description above -->
+  <meta name="twitter:description" content="In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores.">
+  <!-- TODO: Same as social preview image above -->
+  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores - Research Preview">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores">
+  <meta name="citation_author" content="Poh, Willi">
+  <meta name="citation_author" content="Rösch, Kevin">
+  <meta name="citation_author" content="Stiller, Christoph">
+  <meta name="citation_publication_date" content="2026/11/20">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.28177">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <!-- TODO: Replace with your paper title and authors -->
+  <title>Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="static/images/apple-touch-icon.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores",
+    "description": "In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores.",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Willi Poh",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Kevin Rösch",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Christoph Stiller",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Karlsruhe Institute of Technology"
+        }
+      }
+    ],
+    "datePublished": "2026-11-20",
+    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
+    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
+    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
+    "abstract": "In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores. We propose a geographically disjoint split of NAVSIMv1 and an evaluation that compares models trained on either split on the same scenes, which neither has seen in training. All sensor-based models we test, DiffusionDrive, Latent TransFuser, and DrivoR, lose 3.4 to 6.1 PDMS points on these scenes, mainly by leaving the road and coming close to other objects, against 1.5 points for a baseline without sensors. The loss concentrates where a training drive of the original split passed the same place. At all other places, models trained on the original split are no better than those trained on the geographic split. Models trained on the original split predict road geometry that no camera can see. The gap persists when the auxiliary map loss is removed, so the models memorize locations even without being supervised to. On nuScenes, the geographic split cuts SparseDrive's mapping accuracy by 59% and also degrades its planning. Driving scores on logged scenes thus partly measure how well a model remembers the test locations. We release the split to evaluate generalization to new places.",
+    "citation": "@misc{poh2026donttest,\n  title={Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores},\n  author={Willi Poh and Kevin Rösch and Christoph Stiller},\n  year={2026},\n  eprint={2611.28177},\n  archivePrefix={arXiv},\n  url={https://arxiv.org/abs/2611.28177}\n}",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_1"
+      },
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_2"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Karlsruhe Institute of Technology",
+    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
+    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/YOUR_TWITTER_HANDLE",
+      "https://github.com/YOUR_GITHUB_USERNAME"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- TODOWP: More Works, hidden for now. Remove this comment wrapper and fill in real papers to enable it.
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 1</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2024</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 2</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 3</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  End of hidden More Works -->
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- TODO: Replace with your paper title -->
+            <h1 class="title is-1 publication-title">Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores</h1>
+            <div class="is-size-5 publication-authors">
+              <!-- TODO: Replace with your paper authors and their personal links -->
+              <span class="author-block">
+                <a href="https://scholar.google.de/citations?user=X9_pynoAAAAJ&amp;hl=de&amp;oi=ao" target="_blank">Willi Poh</a><sup>*</sup>,</span>
+                <span class="author-block">
+                  <a href="https://scholar.google.de/citations?hl=de&amp;user=RDSe_OQAAAAJ" target="_blank">Kevin Rösch</a><sup>*</sup>,</span>
+                  <span class="author-block">
+                    <a href="https://scholar.google.de/citations?hl=de&amp;user=OeAQ2c0AAAAJ" target="_blank">Christoph Stiller</a>
+                  </span>
+                  </div>
+
+                  <div class="is-size-5 publication-authors">
+                    <!-- TODO: Replace with your institution and conference/journal info -->
+                    <span class="author-block">Karlsruhe Institute of Technology</span>
+                    <!-- TODO: Remove this line if no equal contribution -->
+                    <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span>
+                  </div>
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- TODO: Update with your arXiv paper ID -->
+                      <span class="link-block">
+                        <a href="https://arxiv.org/pdf/2611.28177" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                  <!-- TODO: Replace with your GitHub repository URL -->
+                  <span class="link-block">
+                    <a href="https://github.com/w-poh/geosplit-navsim" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- TODO: Update with your arXiv paper ID -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2611.28177v1" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser image -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body has-text-centered">
+      <img src="static/images/teaser_image/problematic.png" alt="Camera input of a NAVSIMv1 test scene, the map predicted by a model trained on the original split, the drives at this place, and the map predicted by a model trained on the geo split" style="width: 100%; max-width: 600px;"/>
+    </div>
+  </div>
+</section>
+<!-- End teaser image -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <!-- TODO: Replace with your paper abstract -->
+          <p>
+            In NAVSIMv1, the standard benchmark for end-to-end driving, 89.6% of the test scenes lie within 4m of a training scene. We show that this geographic overlap inflates the reported scores. We propose a geographically disjoint split of NAVSIMv1 and an evaluation that compares models trained on either split on the same scenes, which neither has seen in training. All sensor-based models we test, DiffusionDrive, Latent TransFuser, and DrivoR, lose 3.4 to 6.1 PDMS points on these scenes, mainly by leaving the road and coming close to other objects, against 1.5 points for a baseline without sensors. The loss concentrates where a training drive of the original split passed the same place. At all other places, models trained on the original split are no better than those trained on the geographic split. Models trained on the original split predict road geometry that no camera can see. The gap persists when the auxiliary map loss is removed, so the models memorize locations even without being supervised to. On nuScenes, the geographic split cuts SparseDrive's mapping accuracy by 59% and also degrades its planning. Driving scores on logged scenes thus partly measure how well a model remembers the test locations. We release the split to evaluate generalization to new places.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- Method images -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <figure class="mb-6">
+        <img src="static/images/method_images/overlap_maps.jpg" alt="Maps of the overlap in the NAVSIM original split" loading="lazy" style="width: 100%; max-width: 960px;"/>
+        <figcaption class="mt-3">Training (blue), validation (red), and test data (green) overlaps in the NAVSIM original split. The cut-outs show roundabouts (a), drop-off zones (b), and busy intersections (c).</figcaption>
+      </figure>
+      <figure class="mb-6">
+        <img src="static/images/method_images/us-ma-boston.jpg" alt="Map of the proposed geo split for Boston" loading="lazy" style="width: 100%; max-width: 960px;"/>
+        <figcaption class="mt-3">Proposed geo split for Boston.</figcaption>
+      </figure>
+      <figure class="mb-6">
+        <img src="static/images/method_images/remaining_maps.jpg" alt="Maps of the proposed geo splits for Pittsburgh, Las Vegas, and Singapore" loading="lazy" style="width: 100%; max-width: 960px;"/>
+        <figcaption class="mt-3">Proposed geo splits for Pittsburgh, Las Vegas, and Singapore (from left to right).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<!-- End method images -->
+
+<!-- Results images 1 -->
+<section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item has-text-centered">
+          <img src="static/images/results_images1/ovg_nsit_eval.png" alt="Table 3: NAVSIMv1 performance for OVG and NSIT" loading="lazy" style="width: 100%; max-width: 815px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Table 3.</strong> NAVSIMv1 performance, measured in PDMS, for OVG/NSIT evaluation schemes. Orig./Geo: trained on the original/geo split. Differences to the original split trained model in PDMS points in parentheses.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images1/pdms_gap_nsit_causes.png" alt="Table 5: failure causes" loading="lazy" style="width: 100%; max-width: 812px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Table 5.</strong> Failure causes of the models measured in PDMS difference: PDMS<sub>orig</sub> − PDMS<sub>geo</sub>. DDrive = DiffusionDrive.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images1/map_loss.png" alt="Table 7: NSIT PDMS gap with and without the map loss" loading="lazy" style="width: 100%; max-width: 812px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Table 7.</strong> NSIT PDMS gap PDMS<sub>orig</sub> − PDMS<sub>geo</sub> with and without the map loss, seed 0 only. Bold: the 95 % interval excludes zero.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images1/map_iou.png" alt="Table 8: map IoU per class on NSIT" loading="lazy" style="width: 100%; max-width: 650px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Table 8.</strong> Map IoU per class on NSIT, on the whole map and split by camera visibility (not visible: outside all camera images or occluded in the LiDAR scan; 65 % of the map). All drops exclude zero.</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End results images 1 -->
+
+<!-- Results images 2 -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div id="results2-carousel" class="carousel results-carousel">
+        <div class="item has-text-centered">
+          <img src="static/images/results_images2/navsim_qualitative.png" alt="Figure 4: two NAVSIMv1 test scenes with ground truth, plans, and predicted BEV maps" loading="lazy" style="width: 100%; max-width: 960px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Figure 4.</strong> Two NAVSIMv1 test scenes. (a) Ground truth with the training drives of the original split within 60 m of the scene (pink); (b, e) ground truth with the plans of LTF and DiffusionDrive; (c, d, f, g) BEV maps predicted by the original-split and the geo split trained models, with PDMS and subscores. Red circles: predicted map elements outside the camera view. Green circles: drivable areas that the geo split trained models predict, but the ground truth lacks. Green boxes: ego vehicle at the step farthest outside the drivable area.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images2/fig13.png" alt="Figure I3: NAVSIMv1 test scene with ground truth, plans, and predicted BEV maps" loading="lazy" style="width: 100%; max-width: 960px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Figure I3.</strong> Las Vegas, straight multi-lane road passed by many training drives of the original split (a, pink). Trained on the original split, both models predict the lane layout (c, f) and plan like the human driver (PDMS 0.99). Trained on the geo split, they predict only a coarse road (d, g) and plan farther ahead; DiffusionDrive hits the vehicle in front beyond the map range (a, red box; g; PDMS 0.00).</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images2/fig14.png" alt="Figure I4: NAVSIMv1 test scene with ground truth, plans, and predicted BEV maps" loading="lazy" style="width: 100%; max-width: 960px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Figure I4.</strong> Boston, crossing a wide intersection without lane markings. The training drives of the original split take one path across it (a, pink). Trained on the original split, both models follow this path (c, f; PDMS 0.90), although the camera images show no markings. Trained on the geo split, LTF picks a different mode and turns right, leaving the drivable area (d; PDMS 0.00); DiffusionDrive drifts left (g; PDMS 0.84). Neither original split trained model considers another route.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images2/fig15.png" alt="Figure I5: NAVSIMv1 test scene with ground truth, plans, and predicted BEV maps" loading="lazy" style="width: 100%; max-width: 960px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Figure I5.</strong> Las Vegas, left turn across a large intersection with many possible lanes (b, e). Training drives of the original split pass here densely (a, pink). The original split trained models predict only the one turning centerline that these drives use (c, f) and follow it (PDMS 1.00). Trained on the geo split, LTF turns too sharply and hits a vehicle (a, d; PDMS 0.00); DiffusionDrive completes the turn (g; PDMS 1.00).</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/results_images2/fig17.png" alt="Figure I7: NAVSIMv1 test scene with ground truth, plans, and predicted BEV maps" loading="lazy" style="width: 100%; max-width: 960px;"/>
+          <h2 class="subtitle has-text-centered"><strong>Figure I7.</strong> Pittsburgh, left turn with queued vehicles. All four models cut the turn tighter than the human driver and hit a queued vehicle (PDMS 0.00), regardless of the training split. Few training drives of the original split pass this place (a, pink).</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End results images 2 -->
+
+
+<!-- SparseDrive -->
+<section class="section hero is-light">
+  <div class="container">
+    <h2 class="title is-3 has-text-centered">SparseDrive @ nuScenes original/geosplit </h2>
+    <div class="content has-text-centered">
+      <figure class="mb-6">
+        <img src="static/images/sparsedrive/sparsedrive_result.png" alt="Table 9: SparseDrive on nuScenes with the original split and the geo split" loading="lazy" style="width: 100%;"/>
+        <figcaption class="mt-3"><strong>Table 9.</strong> SparseDrive on nuScenes with the original split and the geo split (+ Geo) of Lilja et al. Mapping AP in %, prediction for cars. Map-only baselines from Lilja et al.: MapTRv2 (ResNet-50, LSS lifting, DETR decoder) and StreamMapNet2D (BEVFormer lifting), on the validation set of the geo split. The geo split is based on Lilja et al. 2024.</figcaption>
+      </figure>
+    </div>
+    <div id="sparsedrive-carousel" class="carousel results-carousel">
+        <div class="item has-text-centered">
+          <img src="static/images/sparsedrive/curbstone_comedy_1.jpg" alt="Proceeding straight: the drop-off zone is not visible to the cameras." loading="lazy"/>
+          <h2 class="subtitle has-text-centered">(a) Proceeding straight: the drop-off zone is not visible to the cameras.</h2>
+        </div>
+        <div class="item has-text-centered">
+          <img src="static/images/sparsedrive/curbstone_comedy_2.jpg" alt="Turning towards the drop-off zone." loading="lazy"/>
+          <h2 class="subtitle has-text-centered">(b) Turning towards the drop-off zone.</h2>
+        </div>
+    </div>
+    <div class="content has-text-centered">
+      <!-- Layout description adapted from the paper's Figure 5, because these images use one row per scene -->
+      <p class="mt-5"><em><strong>Figure 5.</strong> SparseDrive on a nuScenes scene in Singapore with a drop-off zone, trained on the original split and on the geo split. From left to right: the camera images with detections, the predicted map, agents, and plan used as planner input (original split), the ground truth, and the same prediction for the geo split. The geo split is based on Lilja et al. 2024.</em></p>
+    </div>
+  </div>
+</section>
+<!-- End SparseDrive -->
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{poh2026donttest,
+  title={Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores},
+  author={Willi Poh and Kevin Rösch and Christoph Stiller},
+  year={2026},
+  eprint={2611.28177},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2611.28177}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+<!-- Acknowledgements -->
+  <section class="section" id="acknowledgements">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Acknowledgements</h2>
+      <p>
+        We thank the authors of
+        <a href="https://github.com/autonomousvision/navsim" target="_blank">NAVSIM</a>,
+        <a href="https://github.com/motional/nuplan-devkit" target="_blank">nuPlan</a>,
+        <a href="https://github.com/OpenDriveLab/OpenScene" target="_blank">OpenScene</a>,
+        <a href="https://github.com/nutonomy/nuscenes-devkit" target="_blank">nuScenes</a>,
+        and the <a href="https://github.com/LiljaAdam/geographical-splits" target="_blank">nuScenes Geosplit</a> for their datasets and splits, and those of
+        <a href="https://github.com/hustvl/DiffusionDrive" target="_blank">DiffusionDrive</a>,
+        <a href="https://arxiv.org/abs/2205.15997" target="_blank">Latent TransFuser</a>,
+        <a href="https://github.com/valeoai/DrivoR" target="_blank">DrivoR</a>,
+        <a href="https://github.com/NVlabs/BEV-Planner" target="_blank">Ego-MLP</a>,
+        and <a href="https://github.com/swc-17/SparseDrive/tree/main" target="_blank">SparseDrive</a> for sharing their work
+        which enables ablation-driven research.
+      </p>
+    </div>
+  </section>
+<!-- End acknowledgements -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
